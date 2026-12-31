@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>Claw Pop</title>
+    <meta name="description" content="Muovi il gancio, pesca una sfera e scopri chi c'è dentro." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%232B2622' d='M2 0h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1v-4h1v-1h1z'/%3E%3Cpath fill='%23FF2E3B' d='M2 1h4v1h1v2h-6v-2h1z'/%3E%3Cpath fill='%23F6EEDF' d='M1 4h6v2h-1v1h-4v-1h-1z'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <canvas id="rings" aria-hidden="true"></canvas>
+    <h1 class="title" aria-label="Claw Pop"><span>Claw</span><span>Pop</span></h1>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <canvas id="fx" aria-hidden="true"></canvas>
+
+    <section class="reveal" aria-live="polite" hidden>
+      <p class="rarity"></p>
+      <div class="caption">
+        <p class="found">Hai trovato</p>
+        <h2 class="name"></h2>
+        <p class="line"></p>
+        <button class="again" type="button">Gioca ancora</button>
+      </div>
+    </section>
+
+    <button id="drop" class="sr" type="button">Cala il gancio</button>
+    <p id="status" class="sr" aria-live="polite"></p>
+    <div class="loader"><span>Riempio la vasca</span></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

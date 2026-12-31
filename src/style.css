@@ -1,0 +1,77 @@
+:root {
+  --cream: #f6eedf;
+  --ring: #d8ccb8;
+  --ink: #2b2622;
+  --rarity: #7ed321;
+  --px: max(3px, 0.28vw);
+}
+* { box-sizing: border-box; margin: 0; font-variant-ligatures: none; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--cream); color: var(--ink); }
+body { font-family: Comfortaa, sans-serif; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#scene { touch-action: none; }
+#fx { pointer-events: none; image-rendering: pixelated; }
+
+.title {
+  position: fixed; inset: 3.2vh 0 auto; pointer-events: none;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 15vw;
+  font: 700 min(15vw, 29vh) / 1 "Pixelify Sans", monospace;
+  letter-spacing: -0.03em;
+}
+.title span:first-child { text-align: right; }
+
+.extrude, .title span, .rarity, .name {
+  --d: var(--px);
+  color: var(--cream);
+  -webkit-text-stroke: calc(var(--d) * 2) var(--ink);
+  paint-order: stroke fill;
+  filter: drop-shadow(var(--d) var(--d) 0 var(--ink)) drop-shadow(var(--d) var(--d) 0 var(--ink));
+}
+
+.reveal {
+  position: fixed; inset: 0; pointer-events: none; text-align: center;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+  padding: 4vh 4vw 4vh;
+}
+.reveal[hidden] { display: none; }
+.rarity {
+  color: var(--rarity); font: 700 min(9vw, 15vh) / 1 "Pixelify Sans", monospace;
+}
+.caption { display: grid; justify-items: center; gap: 0.7vh; color: var(--ink); }
+.found, .line {
+  background: var(--cream); padding: 0.45em 0.9em; font-weight: 700; font-size: max(15px, 1.15vw); line-height: 1.4;
+}
+.found { margin-bottom: 0.4vh; padding-block: 0.25em; }
+.name { font: 700 min(6vw, 10vh) / 1 "Pixelify Sans", monospace; --d: calc(var(--px) * 0.8); margin-bottom: 1.2vh; }
+.again {
+  margin-top: 1vh; pointer-events: auto; cursor: pointer; border: var(--px) solid var(--ink); border-radius: 0;
+  background: var(--rarity); color: var(--on-rarity, var(--ink)); font: 700 max(17px, 1.35vw) / 1 Comfortaa, sans-serif; padding: 0.75em 1.5em;
+  box-shadow: var(--px) var(--px) 0 var(--ink), calc(var(--px) * 2) calc(var(--px) * 2) 0 var(--ink);
+}
+.again:hover { filter: brightness(1.1); }
+.again:active { transform: translate(var(--px), var(--px)); box-shadow: var(--px) var(--px) 0 var(--ink); }
+.again:focus-visible { outline: var(--px) solid var(--cream); outline-offset: var(--px); }
+
+.sr { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); border: 0; padding: 0; }
+.loader {
+  position: fixed; inset: 0; display: grid; place-items: center; background: var(--cream);
+  font: 700 min(5vw, 40px) / 1 "Pixelify Sans", monospace; transition: opacity 0.4s; pointer-events: none;
+}
+.loader.done { opacity: 0; }
+
+/* Telefono in piedi */
+@media (max-aspect-ratio: 9 / 10) {
+  .title { top: max(3.2vh, env(safe-area-inset-top)); }
+  .reveal { padding: max(5vh, env(safe-area-inset-top)) 5vw max(4vh, env(safe-area-inset-bottom)); }
+  .rarity { font-size: 12vw; }
+  .name { font-size: 12vw; }
+}
+/* Telefono coricato */
+@media (orientation: landscape) and (max-height: 500px) {
+  .reveal { padding-block: 2vh; }
+  .caption { gap: 0; }
+  .found { display: none; }
+  .found, .line { font-size: 13px; padding-block: 0.2em; }
+  .name { margin-bottom: 0.4vh; }
+  .again { font-size: 15px; padding: 0.5em 1.2em; }
+}
